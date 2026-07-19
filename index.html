@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北海道→大阪・京都 4日間の旅程</title>
+<style>
+:root{
+  --river-deep:#0b3d5c;
+  --river-mid:#1b6fa8;
+  --river-light:#eaf4f9;
+  --gold:#c9962c;
+  --coral:#e3593f;
+  --ink:#1b2733;
+  --paper:#f7f4ec;
+  --transport:#4a6fa1;
+  --transport-bg:#eaf0f8;
+  --activity:#b9862a;
+  --activity-bg:#fbf1de;
+  --meal:#c8503a;
+  --meal-bg:#fbeae6;
+  --stay:#5b4a8a;
+  --stay-bg:#efeaf7;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:"Hiragino Sans","Yu Gothic",sans-serif;}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif; margin:0;}
+
+.hero{
+  background:linear-gradient(160deg,var(--river-deep) 0%, var(--river-mid) 55%, #2b8fb8 100%);
+  color:#fff; padding:44px 24px 30px; position:relative; overflow:hidden;
+}
+.hero .eyebrow{
+  letter-spacing:.25em; font-size:12px; opacity:.75; text-transform:uppercase;
+  border-left:3px solid var(--gold); padding-left:10px; margin-bottom:14px; display:inline-block;
+}
+.hero h1{font-size:clamp(24px,4.5vw,38px); line-height:1.35; font-weight:700;}
+.hero .sub{margin-top:8px; font-size:14px; opacity:.85; max-width:640px; line-height:1.8;}
+
+/* 目次 */
+.toc{
+  position:sticky; top:0; z-index:50; background:rgba(11,61,92,.96); backdrop-filter:blur(6px);
+  display:flex; gap:0; overflow-x:auto; box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+.toc a{
+  flex:1; min-width:110px; text-align:center; color:#cfe0ea; text-decoration:none;
+  font-size:13px; font-weight:700; padding:13px 8px; border-bottom:3px solid transparent;
+  white-space:nowrap; transition:.15s;
+}
+.toc a .d{display:block; font-size:11px; font-weight:400; opacity:.75; margin-top:2px;}
+.toc a.active{color:#fff; border-bottom-color:var(--gold); background:rgba(255,255,255,.06);}
+.toc a:hover{color:#fff;}
+
+.wrap{max-width:900px;margin:0 auto; padding:0 20px 100px;}
+
+.day-section{padding-top:38px; scroll-margin-top:60px;}
+.day-header{
+  display:flex; align-items:baseline; gap:14px; margin-bottom:6px; padding-bottom:10px;
+  border-bottom:2px solid var(--river-deep);
+}
+.day-header .num{
+  font-size:13px; font-weight:700; color:#fff; background:var(--river-deep);
+  padding:4px 12px; border-radius:20px; letter-spacing:.05em;
+}
+.day-header h2{font-size:22px; color:var(--river-deep);}
+.day-header .place{font-size:12.5px; color:#8b98a3; margin-left:auto;}
+.stay-badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--stay);
+  background:var(--stay-bg); padding:4px 12px; border-radius:20px; margin:10px 0 20px; font-weight:700;
+}
+
+.timeline{position:relative; padding-left:30px; margin-top:18px;}
+.timeline:before{
+  content:""; position:absolute; left:9px; top:6px; bottom:6px; width:2px;
+  background:linear-gradient(var(--river-mid), var(--gold));
+}
+.ev{position:relative; margin-bottom:16px; scroll-margin-top:70px;}
+.ev .dot{
+  position:absolute; left:-30px; top:6px; width:18px;height:18px;border-radius:50%;
+  background:#fff; border:3px solid var(--river-mid); display:flex; align-items:center; justify-content:center;
+  font-size:9px; z-index:2;
+}
+.ev.now .dot{border-color:var(--coral); box-shadow:0 0 0 5px rgba(227,89,63,.18);}
+.card{
+  border-radius:12px; padding:13px 16px; box-shadow:0 2px 8px rgba(20,40,60,.06);
+  border-left:5px solid var(--river-mid); background:#fff;
+}
+.card.type-transport{background:var(--transport-bg); border-left-color:var(--transport);}
+.card.type-activity{background:var(--activity-bg); border-left-color:var(--activity);}
+.card.type-meal{background:var(--meal-bg); border-left-color:var(--meal);}
+.card .time{font-weight:700; font-size:12.5px; letter-spacing:.04em; color:var(--river-deep);}
+.card.type-transport .time{color:var(--transport);}
+.card.type-activity .time{color:var(--activity);}
+.card.type-meal .time{color:var(--meal);}
+.card .ttl-row{display:flex; align-items:center; gap:8px; margin:3px 0 5px;}
+.card .icon{font-size:18px;}
+.card h3{font-size:16px;}
+.card p{font-size:13.5px; line-height:1.7; margin:0 0 8px; color:#3b4a56;}
+.badge{
+  display:inline-block; font-size:10.5px; font-weight:700; padding:2px 9px; border-radius:20px;
+  color:#fff; margin-bottom:6px; letter-spacing:.03em;
+}
+.badge.transport{background:var(--transport);}
+.badge.activity{background:var(--activity);}
+.badge.meal{background:var(--meal);}
+.linkrow{display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;}
+.maplink{
+  display:inline-flex; align-items:center; gap:4px; font-size:12px; text-decoration:none;
+  font-weight:700; padding:5px 10px; border-radius:7px; background:#fff; border:1px solid #d8e2e8;
+  color:var(--river-deep);
+}
+.maplink:hover{background:var(--river-deep); color:#fff; border-color:var(--river-deep);}
+
+.legend{
+  display:flex; flex-wrap:wrap; gap:14px; padding:16px 20px 0; max-width:900px; margin:0 auto;
+  font-size:12.5px;
+}
+.legend span{display:inline-flex; align-items:center; gap:6px;}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;}
+
+footer{text-align:center; font-size:12px; color:#8b98a3; padding:30px 0 40px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">4-Day Itinerary</div>
+  <h1>北海道 → 大阪・京都 4日間の旅</h1>
+  <p class="sub">8/20(木)〜8/23(日)。新千歳から伊丹へ、大阪の街歩きとレンタカーでの京都巡りを組み合わせた行程。</p>
+</div>
+
+<nav class="toc" id="toc">
+  <a href="#day1" data-day="2026-08-20">1日目<span class="d">8/20(木)</span></a>
+  <a href="#day2" data-day="2026-08-21">2日目<span class="d">8/21(金)</span></a>
+  <a href="#day3" data-day="2026-08-22">3日目<span class="d">8/22(土)</span></a>
+  <a href="#day4" data-day="2026-08-23">4日目<span class="d">8/23(日)</span></a>
+</nav>
+
+<div class="legend">
+  <span><i style="background:var(--transport)"></i>移動(徒歩・電車・飛行機・車・船)</span>
+  <span><i style="background:var(--activity)"></i>観光・アクティビティ</span>
+  <span><i style="background:var(--meal)"></i>食事</span>
+  <span><i style="background:var(--stay)"></i>宿泊</span>
+</div>
+
+<div class="wrap">
+  <div id="days"></div>
+</div>
+
+<footer>4日間の旅程プラン ｜ 日付・時刻に応じて自動的に該当箇所へスクロールします</footer>
+
+<script>
+/* ==== データ定義 ====
+type: transport / activity / meal
+map: {kind:'place', query:'...'}  または  {kind:'route', origin:'...', destination:'...', mode:'walking|transit|driving|transit'}
+mode候補: driving, walking, bicycling, transit
+*/
+const days = [
+{
+  id:'day1', num:'1日目', date:'2026-08-20', dateLabel:'8/20(木)', title:'新千歳 → 伊丹、大阪入り',
+  place:'新千歳空港 → 伊丹空港', stay:'Airbnb(大阪)',
+  events:[
+    {time:'14:30', type:'transport', icon:'🚗', title:'民間駐車場 着(目標)', desc:'新千歳空港周辺の民間駐車場に到着。',
+      map:{kind:'place', query:'新千歳空港 民間駐車場'}},
+    {time:'16:20', type:'transport', icon:'✈️', title:'新千歳(CTS)発 → 伊丹(ITM)着(18:10)', desc:'国内線フライトで伊丹空港へ。',
+      map:{kind:'route', origin:'新千歳空港', destination:'大阪国際空港(伊丹空港)', mode:'transit'}},
+    {time:'19:00', type:'meal', icon:'🍽️', title:'夕食(未定)', desc:'伊丹空港到着後、宿へ向かう途中か周辺で夕食。'},
+  ]
+},
+{
+  id:'day2', num:'2日目', date:'2026-08-21', dateLabel:'8/21(金)', title:'大阪観光(周遊きっぷ) ― 新世界・梅田・大阪城・ミナミ',
+  place:'南船場 起点', stay:'Airbnb(大阪・同じ宿)',
+  events:[
+    {time:'09:00', type:'transport', icon:'🚶', title:'南船場の宿 → 長堀橋駅', desc:'徒歩で長堀橋駅へ。',
+      map:{kind:'route', origin:'大阪市中央区南船場2-8-11', destination:'長堀橋駅', mode:'walking'}},
+    {time:'09:15', type:'transport', icon:'🚇', title:'長堀橋駅 → 恵美須町駅(堺筋線)', desc:'堺筋線に乗車。',
+      map:{kind:'route', origin:'長堀橋駅', destination:'恵美須町駅', mode:'transit'}},
+    {time:'09:30', type:'activity', icon:'🗼', title:'新世界市場 → 通天閣', desc:'下町情緒あふれる新世界市場を歩き、通天閣展望台・TOWER SLIDER・Dive&Walkを堪能。',
+      map:{kind:'place', query:'通天閣'}},
+    {time:'11:15', type:'transport', icon:'🚇', title:'動物園前駅 → 梅田駅(御堂筋線)', desc:'南下して動物園前駅から御堂筋線で梅田へ。',
+      map:{kind:'route', origin:'動物園前駅', destination:'大阪梅田駅', mode:'transit'}},
+    {time:'12:00', type:'meal', icon:'🍽️', title:'大阪梅田駅周辺で昼食', desc:'梅田エリアで昼食。',
+      map:{kind:'place', query:'大阪梅田駅 ランチ'}},
+    {time:'13:00', type:'activity', icon:'🏙️', title:'梅田スカイビル 空中庭園展望台', desc:'360度の展望を楽しむ。',
+      map:{kind:'place', query:'梅田スカイビル 空中庭園展望台'}},
+    {time:'14:00', type:'transport', icon:'🚇', title:'梅田駅 → 淀屋橋駅(御堂筋線 ひと駅)', desc:'',
+      map:{kind:'route', origin:'大阪梅田駅', destination:'淀屋橋駅', mode:'transit'}},
+    {time:'14:20', type:'transport', icon:'⛴', title:'水上バス アクアライナー 淀屋橋港 → 大阪城港', desc:'所要約40分。OAP港経由ルート。大川を遡りながら桜之宮・OAP港を通って大阪城港へ。',
+      map:{kind:'route', origin:'淀屋橋港', destination:'大阪城港', mode:'transit'}},
+    {time:'15:00', type:'activity', icon:'🏯', title:'大阪城天守閣 / フィギュアミュージアム', desc:'大阪城公園内をゆっくり散策(〜17:00頃)。',
+      map:{kind:'place', query:'大阪城天守閣'}},
+    {time:'17:15', type:'transport', icon:'🚇', title:'大阪ビジネスパーク駅 → 心斎橋駅(長堀鶴見緑地線)', desc:'',
+      map:{kind:'route', origin:'大阪ビジネスパーク駅', destination:'心斎橋駅', mode:'transit'}},
+    {time:'18:00', type:'activity', icon:'🌉', title:'ミナミエリア(なんば・心斎橋・道頓堀)', desc:'ショッピングや食べ歩き。余力があれば道頓堀のクルーズ(とんぼりリバークルーズ / WONDER CRUISE)で締めくくる。',
+      map:{kind:'place', query:'道頓堀'}},
+  ]
+},
+{
+  id:'day3', num:'3日目', date:'2026-08-22', dateLabel:'8/22(土)', title:'レンタカーで京都へ ― 大谷本廟・平等院・清水寺/伏見稲荷',
+  place:'心斎橋・船場 → 京都', stay:'ホテルヴィスキオ京都 by GRANVIA',
+  events:[
+    {time:'08:00', type:'transport', icon:'🚙', title:'トヨタレンタカー心斎橋船場店で借出し', desc:'カローラクロス HEV を借りて京都へ出発。',
+      map:{kind:'place', query:'トヨタレンタカー 心斎橋船場店'}},
+    {time:'09:00', type:'activity', icon:'⛩️', title:'大谷本廟', desc:'滞在2時間見込み(〜11:00)。',
+      map:{kind:'place', query:'大谷本廟'}},
+    {time:'12:00', type:'meal', icon:'🍽️', title:'平等院(昼食込み)', desc:'12:00〜14:00。参拝後、鳳凰堂周辺で昼食。',
+      map:{kind:'place', query:'平等院'}},
+    {time:'14:00', type:'transport', icon:'🚙', title:'平等院 → 清水寺', desc:'車で移動。',
+      map:{kind:'route', origin:'平等院', destination:'清水寺', mode:'driving'}},
+    {time:'15:00', type:'activity', icon:'⛩️', title:'清水寺 / 伏見稲荷大社', desc:'15:00〜18:00予定。',
+      map:{kind:'place', query:'清水寺'}},
+    {time:'18:30', type:'transport', icon:'🏨', title:'ホテルヴィスキオ京都 by GRANVIA 到着', desc:'',
+      map:{kind:'place', query:'ホテルヴィスキオ京都 by GRANVIA'}},
+  ]
+},
+{
+  id:'day4', num:'4日目', date:'2026-08-23', dateLabel:'8/23(日)', title:'金閣寺・嵐山から空港へ、そして新千歳へ',
+  place:'京都 → 伊丹空港 → 新千歳', stay:'—(夜は移動・空港)',
+  events:[
+    {time:'09:00', type:'activity', icon:'⛩️', title:'金閣寺 → 龍安寺(枯山水)', desc:'合計2時間見込み(〜11:00)。',
+      map:{kind:'route', origin:'金閣寺', destination:'龍安寺', mode:'driving'}},
+    {time:'12:00', type:'meal', icon:'🎋', title:'嵐山(渡月橋 / 天龍寺 / 竹林)昼食込み', desc:'12:00〜15:00。',
+      map:{kind:'place', query:'嵐山 渡月橋'}},
+    {time:'15:00', type:'transport', icon:'🚙', title:'伊丹空港へ移動', desc:'約1時間見込み。到着後レンタカー返却。',
+      map:{kind:'route', origin:'嵐山', destination:'大阪国際空港(伊丹空港)', mode:'driving'}},
+    {time:'16:30', type:'meal', icon:'🍽️', title:'伊丹空港 散策・夕食', desc:'',
+      map:{kind:'place', query:'大阪国際空港 レストラン'}},
+    {time:'19:00', type:'transport', icon:'✈️', title:'伊丹(ITM)発 → 新千歳(CTS)着(20:50)', desc:'',
+      map:{kind:'route', origin:'大阪国際空港(伊丹空港)', destination:'新千歳空港', mode:'transit'}},
+    {time:'21:15', type:'transport', icon:'🚌', title:'駐車場バス待ち', desc:'',
+      map:{kind:'place', query:'新千歳空港 民間駐車場'}},
+    {time:'21:30', type:'transport', icon:'🚗', title:'駐車場 着', desc:'旅の終わり。', map:{kind:'place', query:'新千歳空港 民間駐車場'}},
+  ]
+}
+];
+
+function mapUrl(m){
+  if(!m) return null;
+  if(m.kind === 'place'){
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.query);
+  }
+  if(m.kind === 'route'){
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(m.origin)
+      + '&destination=' + encodeURIComponent(m.destination)
+      + '&travelmode=' + (m.mode || 'transit');
+  }
+  return null;
+}
+const typeLabel = {transport:'移動', activity:'アクティビティ', meal:'食事'};
+
+const container = document.getElementById('days');
+let html = '';
+days.forEach(day=>{
+  html += `<section class="day-section" id="${day.id}" data-date="${day.date}">
+    <div class="day-header">
+      <span class="num">${day.num}</span>
+      <h2>${day.dateLabel} ${day.title}</h2>
+      <span class="place">${day.place}</span>
+    </div>
+    <div class="stay-badge">🛏 宿泊: ${day.stay}</div>
+    <div class="timeline">`;
+  day.events.forEach((ev, i)=>{
+    const url = mapUrl(ev.map);
+    const linkLabel = ev.map && ev.map.kind === 'route' ? '経路をGoogleマップで見る ↗' : 'Googleマップで開く ↗';
+    html += `<div class="ev" data-date="${day.date}" data-time="${ev.time}" id="${day.id}-${i}">
+      <div class="dot">●</div>
+      <div class="card type-${ev.type}">
+        <span class="badge ${ev.type}">${typeLabel[ev.type]}</span>
+        <div class="time">${ev.time}</div>
+        <div class="ttl-row"><span class="icon">${ev.icon}</span><h3>${ev.title}</h3></div>
+        ${ev.desc ? `<p>${ev.desc}</p>` : ''}
+        ${url ? `<div class="linkrow"><a class="maplink" target="_blank" href="${url}">${linkLabel}</a></div>` : ''}
+      </div>
+    </div>`;
+  });
+  html += `</div></section>`;
+});
+container.innerHTML = html;
+
+/* ==== 目次のアクティブ表示 ==== */
+const tocLinks = document.querySelectorAll('#toc a');
+const sections = document.querySelectorAll('.day-section');
+function updateActiveToc(){
+  let current = sections[0];
+  sections.forEach(s=>{
+    if(s.getBoundingClientRect().top - 80 <= 0) current = s;
+  });
+  tocLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href') === '#'+current.id));
+}
+window.addEventListener('scroll', updateActiveToc, {passive:true});
+updateActiveToc();
+
+/* ==== 当日・現在時刻への自動スクロール ==== */
+window.addEventListener('load', ()=>{
+  const now = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  const todayStr = now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  const nowMinutes = now.getHours()*60 + now.getMinutes();
+
+  const todayDay = days.find(d => d.date === todayStr);
+
+  let target = null;
+  if(todayDay){
+    // 当日:現在時刻に最も近い(直前 or 直後の)予定を探す
+    let best = null, bestDiff = Infinity;
+    todayDay.events.forEach((ev, i)=>{
+      const [h,m] = ev.time.split(':').map(Number);
+      const evMinutes = h*60+m;
+      const diff = evMinutes - nowMinutes;
+      // 直近の未来優先、なければ一番近い過去
+      const score = diff >= 0 ? diff : (10000 - diff);
+      if(score < bestDiff){ bestDiff = score; best = i; }
+    });
+    if(best !== null) target = document.getElementById(todayDay.id+'-'+best);
+  } else {
+    // 旅行前 or 旅行後 → 1日目冒頭へ
+    target = document.getElementById(days[0].id);
+  }
+
+  if(target){
+    setTimeout(()=>{
+      target.scrollIntoView({behavior:'auto', block:'start'});
+      window.scrollBy(0, -70);
+      target.classList.add('now');
+    }, 50);
+  }
+});
+</script>
+
+</body>
+</html>
